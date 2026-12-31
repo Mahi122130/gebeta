@@ -218,7 +218,13 @@ export function settingsSheet() {
       <button className="btn alt" {...act('erase')}>
         {L('Delete everything', 'ሁሉንም ሰርዝ')}
       </button>
-      <MadeBy />
+      {sec(
+        L('About Gebeta', 'ስለ ገበታ'),
+        <>
+          <p>{L('A free guide to Ethiopian food and movement.', 'ነጻ የኢትዮጵያ ምግብና የእንቅስቃሴ መመሪያ።')}</p>
+          <MadeBy />
+        </>,
+      )}
     </div>,
   );
 }
