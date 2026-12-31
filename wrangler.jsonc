@@ -1,0 +1,8 @@
+{
+  "name": "gebeta",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-06-01",
+  "assets": { "directory": "dist", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "KEYS", "class_name": "Keys" }, { "name": "PHONES", "class_name": "Phone" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Keys", "Phone"] }]
+}
