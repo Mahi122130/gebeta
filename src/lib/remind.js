@@ -24,7 +24,13 @@ export function build(p, set, days, T, from = Date.now()) {
   }
   return out.sort((a, b) => a.t - b.t);
 }
-export async function store(list) { try { await (await caches.open(BOX)).put('/__reminders', new Response(JSON.stringify(list))); } catch { /* private mode */ } }
+// Reminders from the last 2.5 hours stay, so one that arrives late still knows its words.
+export async function store(list) {
+  try {
+    const box = await caches.open(BOX), t = Date.now(), old = list.length ? await (await box.match('/__reminders'))?.json() || [] : [];
+    await box.put('/__reminders', new Response(JSON.stringify([...old.filter(x => x.t <= t && x.t > t - 9000000), ...list])));
+  } catch { /* private mode */ }
+}
 const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 async function subscription(create) {
   const reg = await navigator.serviceWorker.ready; if (!reg.pushManager) return null;

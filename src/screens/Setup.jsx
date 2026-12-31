@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { act, press } from '../components/act.js';
 import { Icon, Plate } from '../components/Art.jsx';
-import { MadeBy } from '../components/Common.jsx';
+import { InstallButton, MadeBy } from '../components/Common.jsx';
 import { onSetupInput } from '../forms.js';
 import * as P from '../lib/plan.js';
 import { L, clock, pair } from '../lib/text.js';
@@ -75,6 +75,7 @@ export function Setup() {
             English
           </button>
         </div>
+        <InstallButton className="btn alt wide" />
         <MadeBy />
       </>
     ),

@@ -3,6 +3,7 @@ import { PHOTOS } from '../lib/data.js';
 import { who } from '../lib/look.js';
 import { cardPhoto, poses } from '../lib/people.js';
 import * as P from '../lib/plan.js';
+import { canInstall } from '../lib/install.js';
 import * as R from '../lib/remind.js';
 import { L, clock, ethDate, focusName, nm, pair, portionText, slotName } from '../lib/text.js';
 import { dayNo, fastInfo } from '../lib/today.js';
@@ -222,6 +223,32 @@ export const Hero = ({ src, at, small, title, line, buttons }) => (
       <h2>{title}</h2>
       {line ? <p>{line}</p> : null}
       <div className="row hb">{buttons}</div>
+    </div>
+  </section>
+);
+
+export const InstallButton = ({ className = 'btn alt' }) =>
+  canInstall() ? (
+    <button className={className} {...act('install')}>
+      <Icon n="install" />
+      {L('Install app', 'መተግበሪያውን ጫን')}
+    </button>
+  ) : null;
+
+// One question at a time: first installing, then reminders.
+export const Suggestion = () => (canInstall() && !state.data.set.installHide ? <InstallCard /> : <ReminderCard />);
+
+const InstallCard = () => (
+  <section className="card stack" style={{ gap: '10px' }}>
+    <h3>{L('Put Gebeta on your phone', 'ገበታን በስልክዎ ላይ ይጫኑ')}</h3>
+    <p className="mute">
+      {L('Free, opens like any app, and works without internet.', 'በነጻ፣ እንደ ማንኛውም መተግበሪያ ይከፈታል፣ ያለ ኢንተርኔትም ይሠራል።')}
+    </p>
+    <div className="seg">
+      <InstallButton className="btn" />
+      <button className="btn alt" {...act('installlater')}>
+        {L('Not now', 'አሁን አይደለም')}
+      </button>
     </div>
   </section>
 );

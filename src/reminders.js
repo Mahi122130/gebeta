@@ -23,8 +23,8 @@ export const remWords = () => ({
     L(`From now until ${clock(w.to)}, coffee is well away from your meals.`, `ከአሁን እስከ ${clock(w.to)} ቡና ከምግብ ሰዓትዎ የራቀ ነው።`),
 });
 
-export const remList = () =>
-  state.data.profile && R.wanted(state.data.set) ? R.build(state.data.profile, state.data.set, state.data.days, remWords()) : [];
+export const remList = (from) =>
+  state.data.profile && R.wanted(state.data.set) ? R.build(state.data.profile, state.data.set, state.data.days, remWords(), from) : [];
 
 let syncT,
   checked = Date.now(),
@@ -130,13 +130,13 @@ export function nextReminder() {
   return `${L('Next', 'ቀጣይ')}: ${next.title}, ${day}${clock(d.getHours() * 60 + d.getMinutes())}`;
 }
 
-// While the app is open without the online helper, it reminds by itself.
+// While the app is open without internet or the online helper, it reminds by itself.
 export function openReminders() {
   const t = Date.now(),
     from = Math.max(checked, t - 120000);
   checked = t;
-  if (state.reminders === 'closed' || !R.supported() || Notification.permission !== 'granted') return;
-  remList()
-    .filter((x) => x.t > from && x.t <= t)
+  if ((state.reminders === 'closed' && navigator.onLine) || !R.supported() || Notification.permission !== 'granted') return;
+  remList(from)
+    .filter((x) => x.t <= t)
     .forEach(R.show);
 }

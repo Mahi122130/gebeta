@@ -8,7 +8,7 @@
 
 A free, bilingual (አማርኛ / English), installable web app. No sign-up, and personal details stay on the phone.
 
-[**Open the live app**](https://gebeta-app.pages.dev) · [Designs](#one-app-six-designs) · [Fasting](#made-for-fasting-days) · [Features](#features) · [Run it locally](#run-it-locally) · [Deploy](docs/DEPLOYMENT.md)
+[**Open the live app**](https://gebeta-app.pages.dev) · [Designs](#one-app-six-designs) · [Fasting](#made-for-fasting-days) · [Get the app](#get-the-app) · [Features](#features) · [Run it locally](#run-it-locally) · [Deploy](docs/DEPLOYMENT.md)
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
@@ -64,6 +64,16 @@ Children, and people who are pregnant, breastfeeding, underweight, or have diabe
 | My kitchen | Recipe | Move |
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/cook.jpg" width="250" alt="Choosing ingredients that are at home"> | <img src="docs/screenshots/recipe.jpg" width="250" alt="Recipe with ingredient amounts"> | <img src="docs/screenshots/move.jpg" width="250" alt="Workout choices by body area and length"> |
+
+## Get the app
+
+Gebeta installs from the browser, not from an app store. Open **[gebeta-app.pages.dev](https://gebeta-app.pages.dev)** and tap **Install app**.
+
+| Device | If the button shows steps instead |
+|---|---|
+| Android | In Chrome, open the menu, then **Install app** or **Add to Home screen** |
+| iPhone | In Safari, tap **Share**, then **Add to Home Screen** |
+| Computer | In Chrome or Edge, click the install icon in the address bar |
 
 ## Features
 

@@ -7,7 +7,7 @@ import {
   Header,
   Hero,
   MealRow,
-  ReminderCard,
+  Suggestion,
   WaterCard,
   WeekStrip,
   WorkRow,
@@ -191,7 +191,7 @@ export function Today() {
             <h1>{kidSay}</h1>
           </div>
           <FastBanner d={d} />
-          <ReminderCard />
+          <Suggestion />
           <div className="cols stack">
             <div className="stack">
               <h2>{L('Missions', 'ተልዕኮዎች')}</h2>
@@ -268,7 +268,7 @@ export function Today() {
               </div>
               <WaterCard l={l} t={t} />
               <BunaCard d={d} />
-              <ReminderCard />
+              <Suggestion />
             </div>
             {mealsBox}
           </div>
@@ -304,7 +304,7 @@ export function Today() {
           </div>
           <FastBanner d={d} />
           <NextStep d={d} ms={ms} mv={mv} />
-          <ReminderCard />
+          <Suggestion />
           <div className="cols stack">
             <div className="stack">
               <div className="stats3">
@@ -342,7 +342,7 @@ export function Today() {
               </div>
               <FastBanner d={d} />
               <NextStep d={d} ms={ms} mv={mv} />
-              <ReminderCard />
+              <Suggestion />
               <Insights ms={ms} />
               <WorkRow d={d} />
               <WaterCard l={l} t={t} />
@@ -365,7 +365,7 @@ export function Today() {
           <WeekStrip to="dayfood" />
           <FastBanner d={d} />
           <NextStep d={d} ms={ms} mv={mv} />
-          <ReminderCard />
+          <Suggestion />
           <div className="cols stack">
             <div className={`stack hero-c ${j}`}>
               {pl}
@@ -391,7 +391,7 @@ export function Today() {
         </div>
         <FastBanner d={d} />
         <NextStep d={d} ms={ms} mv={mv} />
-        <ReminderCard />
+        <Suggestion />
         <div className="cols stack">
           <div className={`stack hero-c ${j}`}>
             {pl}

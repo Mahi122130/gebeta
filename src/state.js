@@ -69,6 +69,7 @@ export function clean(raw) {
     big: !!q.big,
     city: q.city in cal.CITIES ? q.city : 'addis',
     ramAdj: Math.round(num(q.ramAdj, -1, 1)),
+    installHide: !!q.installHide,
     fastHide: typeof q.fastHide === 'string' ? q.fastHide.slice(0, 60) : '',
     pantry: Array.isArray(q.pantry) ? [...new Set(q.pantry)].filter((k) => SHELVES.some((s) => s[3].includes(k))) : [],
   };

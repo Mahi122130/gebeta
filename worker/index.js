@@ -64,7 +64,7 @@ export class Phone extends DurableObject {
     const k = await crypto.subtle.importKey('jwk', keys.jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
     const sig = b64(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, k, new TextEncoder().encode(head)));
     // Empty message: the phone already knows what each time means.
-    const r = await fetch(endpoint, { method: 'POST', headers: { Authorization: `vapid t=${head}.${sig}, k=${keys.pub}`, TTL: '1800', Urgency: 'high' } });
+    const r = await fetch(endpoint, { method: 'POST', headers: { Authorization: `vapid t=${head}.${sig}, k=${keys.pub}`, TTL: '7200', Urgency: 'high' } });
     // For the Cloudflare logs: which service, and what it did with the push. Nothing about the person.
     console.log('push', new URL(endpoint).hostname.split('.').slice(-2).join('.'), r.status, r.headers.get('x-wns-status') || '', r.headers.get('x-wns-deviceconnectionstatus') || '');
     return r.status;

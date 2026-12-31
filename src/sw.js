@@ -23,7 +23,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => e.waitUntil((async () => {
   let due = [];
   try {
-    const r = await (await caches.open('rem-store')).match('/__reminders'), t = Date.now(), past = (await r.json()).filter(i => i.t <= t + 60000 && i.t > t - 5400000 && i.title);
+    const r = await (await caches.open('rem-store')).match('/__reminders'), t = Date.now(), past = (await r.json()).filter(i => i.t <= t + 60000 && i.t > t - 9000000 && i.title);
     due = past.filter(i => i.t === past.at(-1).t);
   } catch { /* use the general text */ }
   if (!due.length) due = [{ title: 'Gebeta ገበታ', body: 'ገበታዎን ይመልከቱ · See your plan for today', k: 'gebeta', go: 'today' }];

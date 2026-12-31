@@ -13,6 +13,7 @@ import { bunaSheet } from './sheets/buna.jsx';
 import { exSheet } from './sheets/exercise.jsx';
 import { famShop, memberSheet } from './sheets/family.jsx';
 import { fastSheet } from './sheets/fasting.jsx';
+import { installApp } from './sheets/install.jsx';
 import { newOwnerSheet, ownerSheet } from './sheets/owner.jsx';
 import { dishSheet, openRecipe, recipeSheet, shopSheet, swapSheet } from './sheets/recipe.jsx';
 import { remindSheet } from './sheets/reminders.jsx';
@@ -353,6 +354,12 @@ export const actions = {
   remind: remindSheet,
   remtoggle: (d) => toggleReminder(d.k),
   notifyme: notifyMe,
+  install: installApp,
+  installlater: () => {
+    state.data.set.installHide = true;
+    save();
+    render();
+  },
   remlater: () => {
     state.data.set.remAsk = true;
     save();

@@ -1,6 +1,6 @@
 import { act, press } from '../components/act.js';
 import { Icon } from '../components/Art.jsx';
-import { MadeBy } from '../components/Common.jsx';
+import { InstallButton, MadeBy } from '../components/Common.jsx';
 import { pickCity } from '../forms.js';
 import * as B from '../lib/buna.js';
 import * as cal from '../lib/calendar.js';
@@ -126,6 +126,7 @@ export function settingsSheet() {
           ['en', 'English'],
         ]),
       )}
+      <InstallButton />
       <button className="btn alt" {...act('remind')}>
         <Icon n="bell" />
         {L('Reminders', 'ማስታወሻዎች')}
