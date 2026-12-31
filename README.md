@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="app/icons/icon-192.png" width="96" alt="Gebeta icon">
+<img src="public/icons/icon-192.png" width="96" alt="Gebeta icon">
 
 # Gebeta · ገበታ
 
