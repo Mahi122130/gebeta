@@ -1,0 +1,28 @@
+{
+  "name": "gebeta",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free Ethiopian food and exercise planner for normal and fasting days.",
+  "author": "Mahelet Yared",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "vite build && vite preview",
+    "preview": "node tools/preview/server.mjs",
+    "deploy:worker": "npx --yes wrangler@4 deploy",
+    "deploy:pages": "cd pages && npx --yes wrangler@4 pages deploy --branch main",
+    "deploy": "npm run build && npm run deploy:worker && npm run deploy:pages"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Cloudflare local cache and secrets
+.wrangler/
+.dev.vars
+.env
+.env.*
+
+# Logs, editor and system files
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Personal Windows shortcuts (the npm scripts do the same)
+*.bat
+HOW-TO-PUT-ONLINE.md
