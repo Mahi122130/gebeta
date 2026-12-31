@@ -7,7 +7,7 @@ import * as R from './lib/remind.js';
 import { L } from './lib/text.js';
 import { famDay, famMeal, menuFor } from './lib/today.js';
 import { finishPlayer, nextPhase, startPlayer } from './player.jsx';
-import { syncSoon, testReminder, toggleReminder } from './reminders.js';
+import { notifyMe, syncSoon, toggleReminder } from './reminders.js';
 import { checkStep, finishSetup, otherPerson, setupSteps, startSetup } from './setup.js';
 import { bunaSheet } from './sheets/buna.jsx';
 import { exSheet } from './sheets/exercise.jsx';
@@ -352,7 +352,7 @@ export const actions = {
   },
   remind: remindSheet,
   remtoggle: (d) => toggleReminder(d.k),
-  remtest: testReminder,
+  notifyme: notifyMe,
   remlater: () => {
     state.data.set.remAsk = true;
     save();

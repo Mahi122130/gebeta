@@ -4,16 +4,27 @@ import { pickMoveTime } from '../forms.js';
 import * as B from '../lib/buna.js';
 import * as P from '../lib/plan.js';
 import { L, clock, span } from '../lib/text.js';
-import { remText } from '../reminders.js';
+import { nextReminder, remText, remindersOn } from '../reminders.js';
 import { now, sheet, state, useStore } from '../state.js';
 
 // Follows the connection while the sheet is open.
 export function ReminderState() {
   useStore();
+  const next = nextReminder();
   return (
-    <p className="note" id="remstate">
-      {remText()}
-    </p>
+    <>
+      <p className="note" id="remstate">
+        {next ? <b>{next}</b> : null}
+        {next ? <br /> : null}
+        {remText()}
+      </p>
+      {remindersOn() ? null : (
+        <button className="btn" {...act('notifyme')}>
+          <Icon n="bell" />
+          {L('Notify me', 'አስታውሰኝ')}
+        </button>
+      )}
+    </>
   );
 }
 
@@ -64,9 +75,6 @@ export function remindSheet() {
         </label>
       ) : null}
       <ReminderState />
-      <button className="btn alt" {...act('remtest')}>
-        {L('Send me a test in 15 seconds', 'ከ15 ሰከንድ በኋላ ሙከራ ላክልኝ')}
-      </button>
     </div>,
   );
 }

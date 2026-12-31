@@ -1,8 +1,10 @@
+import { bunaFor } from './lib/buna.js';
+import * as cal from './lib/calendar.js';
 import * as P from './lib/plan.js';
 import * as R from './lib/remind.js';
-import { L, clock, nm, portionText } from './lib/text.js';
+import { L, clock, nm, pair, portionText } from './lib/text.js';
 import { remindSheet } from './sheets/reminders.jsx';
-import { SLOT, render, save, state, toast } from './state.js';
+import { SLOT, now, render, save, state } from './state.js';
 
 export const remWords = () => ({
   meal: (k) =>
@@ -25,7 +27,6 @@ export const remList = () =>
   state.data.profile && R.wanted(state.data.set) ? R.build(state.data.profile, state.data.set, state.data.days, remWords()) : [];
 
 let syncT,
-  extra = [],
   checked = Date.now(),
   running = null,
   again = false;
@@ -39,8 +40,7 @@ export function syncNow() {
       again = false;
       if (state.reminders !== 'closed') state.reminders = 'wait';
       render();
-      extra = extra.filter((x) => x.t > Date.now());
-      state.reminders = await R.sync([...extra, ...remList()].sort((a, b) => a.t - b.t));
+      state.reminders = await R.sync(remList());
     }
     running = null;
     render();
@@ -71,13 +71,13 @@ export function remText() {
       'Notifications are blocked for Gebeta. Allow them in your phone’s settings, then try again.',
       'የገበታ ማሳወቂያ ታግዷል። በስልክዎ ቅንብር ይፍቀዱና እንደገና ይሞክሩ።',
     );
-  if (!R.wanted(state.data.set) && !extra.length) return L('Choose what you want to be reminded about.', 'ምን እንድናስታውስዎ ይምረጡ።');
+  if (!R.wanted(state.data.set)) return L('Choose what you want to be reminded about.', 'ምን እንድናስታውስዎ ይምረጡ።');
   if (Notification.permission === 'default')
     return L(
-      'Tap the test button below and allow notifications, so reminders can reach you.',
-      'ማስታወሻ እንዲደርስዎ ከታች ያለውን የሙከራ ቁልፍ ይንኩና ማሳወቂያ ይፍቀዱ።',
+      'Tap Notify me and allow notifications, so reminders can reach you.',
+      'ማስታወሻ እንዲደርስዎ አስታውሰኝ የሚለውን ይንኩና ማሳወቂያ ይፍቀዱ።',
     );
-  if (state.reminders === 'wait')
+  if (state.reminders === 'wait' || state.reminders === 'off')
     return L('Connecting. The first time can take a minute.', 'በመገናኘት ላይ። ለመጀመሪያ ጊዜ አንድ ደቂቃ ሊወስድ ይችላል።');
   return state.reminders === 'closed'
     ? L(
@@ -107,25 +107,27 @@ export async function toggleReminder(k) {
   await syncNow();
 }
 
-const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
-export async function testReminder() {
+// The Notify me button. Keeps the person's own choices; if nothing is chosen yet, everything that suits them is turned on.
+export async function notifyMe() {
   if (!(await askPermission())) return remindSheet();
-  if (state.reminders !== 'closed') {
-    // Connect first. A slow network gets 30 seconds, then the test comes from the open app instead.
-    extra = [{ t: Date.now() + 600000, k: 'test', title: '', body: '', go: 'today' }];
-    toast(L('Connecting. The first time can take a minute.', 'በመገናኘት ላይ። ለመጀመሪያ ጊዜ አንድ ደቂቃ ሊወስድ ይችላል።'));
-    await Promise.race([syncNow(), wait(30000)]);
-  }
-  extra = [
-    { t: Date.now() + 15000, k: 'test', title: 'Gebeta ገበታ', body: L('Reminders are working.', 'ማስታወሻ እየሠራ ነው።'), go: 'today' },
-  ];
-  const sent = syncNow();
-  if (state.reminders === 'closed') await sent;
-  toast(
-    state.reminders === 'closed'
-      ? L('Coming in 15 seconds. You can close the app.', 'በ15 ሰከንድ ውስጥ ይደርሳል። መተግበሪያውን መዝጋት ይችላሉ።')
-      : L('Coming in 15 seconds. Keep Gebeta open.', 'በ15 ሰከንድ ውስጥ ይደርሳል። ገበታን ክፍት አድርገው ይጠብቁ።'),
-  );
+  const { set, profile } = state.data;
+  if (!R.wanted(set)) set.rem = { meals: true, move: true, water: true, buna: bunaFor(profile) && !set.bunaOff };
+  set.remAsk = true;
+  save();
+  render();
+  remindSheet();
+  await syncNow();
+}
+export const remindersOn = () => R.supported() && Notification.permission === 'granted' && R.wanted(state.data.set);
+
+// "Next: Lunch time, 12:45 PM"
+export function nextReminder() {
+  const next = remindersOn() && remList()[0];
+  if (!next) return '';
+  const d = new Date(next.t),
+    today = cal.key(d) === cal.key(now()),
+    day = today ? '' : `${pair(cal.WEEKDAYS[d.getDay()])}, `;
+  return `${L('Next', 'ቀጣይ')}: ${next.title}, ${day}${clock(d.getHours() * 60 + d.getMinutes())}`;
 }
 
 // While the app is open without the online helper, it reminds by itself.
@@ -134,5 +136,7 @@ export function openReminders() {
     from = Math.max(checked, t - 120000);
   checked = t;
   if (state.reminders === 'closed' || !R.supported() || Notification.permission !== 'granted') return;
-  [...extra, ...remList()].filter((x) => x.t > from && x.t <= t).forEach(R.show);
+  remList()
+    .filter((x) => x.t > from && x.t <= t)
+    .forEach(R.show);
 }

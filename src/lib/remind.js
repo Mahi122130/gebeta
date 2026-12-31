@@ -15,7 +15,7 @@ export function build(p, set, days, T, from = Date.now()) {
     const meals = menu(p, d, set, log?.swaps || {}), f = dayInfo(p, d, set), add = (m, k, title, body, go) => { const t = at(m); if (t > from) out.push({ t, k, title, body, go }); };
     if (set.rem.meals) for (const m of meals) if (m.type !== 's' || m.k === 'iftar') add(m.time, m.k, hi + T.meal(m.k), T.food(m), 'today');
     if (set.rem.move) add(set.moveAt ?? moveTime(p, d, set), 'move', hi + T.move, T.moveBody, 'move');
-    if (set.rem.buna && bunaFor(p)) { const w = bunaTimes(p, d, set).good[0]; if (w) add(w.from, 'buna', hi + T.buna, T.bunaBody(w), 'today'); }
+    if (set.rem.buna && !set.bunaOff && bunaFor(p)) { const w = bunaTimes(p, d, set).good[0]; if (w) add(w.from, 'buna', hi + T.buna, T.bunaBody(w), 'today'); }
     if (set.rem.water) {
       // Never remind someone to drink before their fast ends.
       const late = !f.gentle && (f.kind === 'ramadan' ? meals.find(m => m.k === 'iftar').time : f.kind === 'orthodox' && p.firstMeal) || 0;

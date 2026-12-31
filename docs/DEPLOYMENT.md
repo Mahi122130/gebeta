@@ -38,7 +38,7 @@ Run `npm run deploy`. The build gives every release its own version, which is ho
 - **Android:** open the link in Chrome, open the menu, then tap **Install app** or **Add to Home screen**.
 - **iPhone (iOS 16.4 or newer):** open the link in Safari, tap **Share**, then **Add to Home Screen**. Open Gebeta from its icon before turning on reminders.
 
-To check reminders, tap **Set reminders**, then **Send me a test in 15 seconds**, and close the app. If they arrive late on Android, turn off battery saving for Chrome.
+To turn on reminders, tap **Set reminders**, then **Notify me**, and allow notifications. The app then shows the next reminder. If they arrive late on Android, turn off battery saving for Chrome.
 
 ## Free plan limits
 

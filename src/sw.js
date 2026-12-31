@@ -27,7 +27,11 @@ self.addEventListener('push', e => e.waitUntil((async () => {
     due = past.filter(i => i.t === past.at(-1).t);
   } catch { /* use the general text */ }
   if (!due.length) due = [{ title: 'Gebeta ገበታ', body: 'ገበታዎን ይመልከቱ · See your plan for today', k: 'gebeta', go: 'today' }];
+  // A note on this phone only, to find out where a missing reminder stopped.
+  const note = async shown => { try { await (await caches.open('rem-store')).put('/__last', new Response(JSON.stringify({ at: Date.now(), shown }))); } catch { /* private mode */ } };
+  await note(false);
   await Promise.all(due.map(x => self.registration.showNotification(x.title, { body: x.body, tag: x.k, icon: 'icons/icon-192.png', data: { go: x.go } })));
+  await note(true);
 })()));
 self.addEventListener('notificationclick', e => { e.notification.close(); const go = e.notification.data?.go || 'today'; e.waitUntil((async () => {
   const w = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true }))[0];
